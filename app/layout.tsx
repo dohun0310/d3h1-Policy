@@ -11,7 +11,9 @@ const pretendard = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "d3h1 Privacy",
+  metadataBase: new URL("https://policy.d3h1.com"),
+  title: { default: "d3h1 Policy", template: "%s | d3h1 Policy" },
+  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({
@@ -23,7 +25,13 @@ export default function RootLayout({
     <html lang="ko" className={pretendard.variable}>
       <body>
         <Header />
-        {children}
+        <main className="wrap">{children}</main>
+        <footer>
+          <div className="wrap row">
+            <span>© d3h1</span>
+            <span>문의 · 김도훈　<a href="mailto:d3h1@d3h1.com">d3h1@d3h1.com</a></span>
+          </div>
+        </footer>
       </body>
     </html>
   )
