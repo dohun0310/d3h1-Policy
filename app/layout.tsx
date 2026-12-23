@@ -14,7 +14,6 @@ const pretendard = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://policy.d3h1.com"),
   title: { default: "d3h1 Policy", template: "%s | d3h1 Policy" },
-  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({

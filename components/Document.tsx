@@ -1,5 +1,5 @@
 import { Separator } from "@dohun0310/components/separator";
-import Draft from "./Draft";
+import Intro from "./Intro";
 
 // content/*.mdx 본문은 제목을 JSX(<h2 id>)로 직접 쓰므로, 블로그 글의 MDX 글자 크기와 간격을 article 하위 요소에 건다.
 const articleStyles = `w-full max-w-217.5
@@ -20,7 +20,7 @@ export default function Document({ title, sections, children }: {
 }) {
   return (
     <>
-      <Draft title={title} />
+      <Intro title={title} showEffectiveDate />
       <Separator />
       <div className="pt-6 lg:pt-10
         flex flex-col gap-6
