@@ -10,7 +10,7 @@ const sections = {
   rights: "권리 행사",
 };
 
-export const metadata = { title: `${title} · 초안`, alternates: { canonical: "/privacy" } };
+export const metadata = { title, alternates: { canonical: "/privacy" } };
 
 export default function Page() {
   return (
