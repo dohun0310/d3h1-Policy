@@ -3584,9 +3584,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"d3h1-privacy@workspace:.":
+"d3h1-policy@workspace:.":
   version: 0.0.0-use.local
-  resolution: "d3h1-privacy@workspace:."
+  resolution: "d3h1-policy@workspace:."
   dependencies:
     "@dohun0310/components": "npm:^0.1.1"
     "@mdx-js/loader": "npm:^3.1.1"

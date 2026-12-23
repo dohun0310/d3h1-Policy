@@ -3,7 +3,7 @@ set -eu
 
 : "${RELEASE_IMAGE:?RELEASE_IMAGE is required}"
 
-CONTAINER_NAME="${CONTAINER_NAME:-d3h1-privacy}"
+CONTAINER_NAME="${CONTAINER_NAME:-d3h1-policy}"
 CANDIDATE_NAME="${CANDIDATE_NAME:-${CONTAINER_NAME}-candidate}"
 HOST_PORT="${HOST_PORT:-2007}"
 ALT_PORT="${ALT_PORT:-2017}"
@@ -16,7 +16,7 @@ HEALTH_INTERVAL="${HEALTH_INTERVAL:-2}"
 # 이 시간만큼 기다린 뒤 이전 컨테이너를 제거한다.
 DRAIN_SECONDS="${DRAIN_SECONDS:-10}"
 # 스모크 테스트에서 실제 응답을 확인할 경로 목록(공백으로 구분)
-SMOKE_PATHS="${SMOKE_PATHS:-/}"
+SMOKE_PATHS="${SMOKE_PATHS:-/ /privacy /terms}"
 # 전환한 뒤 Nginx를 거쳐 한 번 요청할 공개 주소. 비어 있으면 이 확인을 건너뛴다.
 NGINX_CHECK_URL="${NGINX_CHECK_URL:-}"
 # 공개 주소의 호스트 이름을 DNS 대신 이 주소로 연결해 이 호스트의 Nginx에 보낸다.
@@ -84,7 +84,7 @@ run_container() {
   fi
 
   set -- "$@" -e PORT=3000 "$image"
-  "$@" >/dev/null
+  "$@"
 }
 
 # 실패 원인을 볼 수 있을 만큼만 남긴다. 로그 전체는 Jenkins가 마스킹하지 않는 값까지 남길 수 있다.
@@ -98,7 +98,7 @@ request_in_container() {
   docker exec -e CHECK_PATH="$2" "$1" node -e '
       const base = "http://127.0.0.1:" + process.env.PORT;
       const url = base + process.env.CHECK_PATH;
-      fetch(url, { signal: AbortSignal.timeout(10000) })
+      fetch(url, { redirect: "manual", signal: AbortSignal.timeout(10000) })
         .then((response) => {
           console.log(response.status + " " + url);
           if (!response.ok) process.exit(1);
@@ -123,7 +123,7 @@ smoke_test() {
   # 신호를 받으면 바로 종료한다. EXIT trap이 후보를 정리한다.
   trap 'exit 1' HUP INT TERM
 
-  run_container "$CANDIDATE_NAME" "$RELEASE_IMAGE" false no
+  run_container "$CANDIDATE_NAME" "$RELEASE_IMAGE" false no >/dev/null
 
   if ! wait_for_health "$CANDIDATE_NAME" \
     || ! check_routes "$CANDIDATE_NAME"; then
@@ -138,13 +138,9 @@ container_for_port() {
   printf '%s-%s' "$CONTAINER_NAME" "$1"
 }
 
-is_running() {
-  [ "$(docker inspect --format '{{.State.Running}}' "$1" 2>/dev/null || echo false)" = true ]
-}
-
 # 포트에서 HTTP 응답이 오는지 확인한다. 상태 코드는 따지지 않는다.
 port_answers() {
-  curl --silent --output /dev/null --max-time 5 "http://127.0.0.1:$1/"
+  curl --noproxy "*" --silent --output /dev/null --max-time 5 "http://127.0.0.1:$1/"
 }
 
 # upstream 파일에 적힌 포트를 출력한다. 파일이 없으면 아무것도 출력하지 않는다.
@@ -178,14 +174,8 @@ active_port() {
     return 0
   fi
 
-  if is_running "$(container_for_port "$HOST_PORT")"; then
-    printf '%s' "$HOST_PORT"
-  elif is_running "$(container_for_port "$ALT_PORT")"; then
-    printf '%s' "$ALT_PORT"
-  elif is_running "$CONTAINER_NAME"; then
-    # 단일 포트 방식으로 실행 중인 기존 컨테이너의 첫 전환을 지원한다.
-    printf '%s' "$HOST_PORT"
-  fi
+  printf 'Invalid upstream port: %s\n' "$port" >&2
+  return 1
 }
 
 container_for_previous_port() {
@@ -213,8 +203,21 @@ check_through_nginx() {
   attempt=1
 
   while [ "$attempt" -le 5 ]; do
-    if curl --silent --show-error --fail --output /dev/null --max-time 10 \
-      --connect-to "::${NGINX_ADDRESS}:" "$NGINX_CHECK_URL"; then
+    passed=true
+    for path in $SMOKE_PATHS; do
+      url="${NGINX_CHECK_URL%/}${path}"
+      if ! code="$(curl --noproxy '*' --silent --show-error --output /dev/null --max-time 10 \
+        --write-out '%{http_code}' --connect-to "::${NGINX_ADDRESS}:" "$url")"; then
+        passed=false
+        break
+      fi
+      printf 'Nginx: %s %s\n' "$code" "$url"
+      case "$code" in
+        2??) ;;
+        *) passed=false; break ;;
+      esac
+    done
+    if [ "$passed" = true ]; then
       printf 'Nginx check passed: %s\n' "$NGINX_CHECK_URL"
       return 0
     fi
@@ -310,15 +313,21 @@ deploy() {
     target_port="$HOST_PORT"
   fi
 
-  target_container="$(container_for_port "$target_port")"
+  target_name="$(container_for_port "$target_port")"
 
-  # 이전 배포가 남긴 컨테이너가 유휴 포트를 잡고 있을 수 있다.
-  docker rm -f "$target_container" >/dev/null 2>&1 || true
+  # 구 privacy 컨테이너와 중단된 전환의 양쪽을 보존한다. 운영자가 라우팅을 확인한 뒤 정리한다.
+  if port_answers "$target_port" || docker container inspect "$target_name" >/dev/null 2>&1; then
+    printf 'Target port %s or container %s already in use; refusing to replace it\n' "$target_port" "$target_name" >&2
+    return 1
+  fi
 
   printf 'Starting candidate on port %s\n' "$target_port"
 
-  if ! run_container "$target_container" "$RELEASE_IMAGE" "$target_port" unless-stopped \
-    || ! wait_for_health "$target_container" \
+  # 이름 충돌이나 중단 시 기존 컨테이너를 지우지 않도록 직접 만든 ID만 정리한다.
+  if ! target_container="$(run_container "$target_name" "$RELEASE_IMAGE" "$target_port" unless-stopped)"; then
+    return 1
+  fi
+  if ! wait_for_health "$target_container" \
     || ! check_routes "$target_container"; then
     printf 'Candidate failed health or route check: %s\n' "$RELEASE_IMAGE" >&2
     show_logs "$target_container"
@@ -339,7 +348,9 @@ deploy() {
   if ! check_through_nginx; then
     if [ -n "$current_port" ] && port_answers "$current_port"; then
       printf 'Switching back to port %s\n' "$current_port" >&2
-      switch_upstream "$current_port" || true
+      if switch_upstream "$current_port"; then
+        sleep "$DRAIN_SECONDS"
+      fi
     fi
 
     return 1
