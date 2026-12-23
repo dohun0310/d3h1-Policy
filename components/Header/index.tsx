@@ -5,20 +5,15 @@ import { Logo } from "@dohun0310/components/logo";
 
 export default function Header() {
   return (
-    <header className="w-full h-15 lg:h-16 top-0 left-0
-      fixed z-20 bg-background
-      border-b border-border"
-    >
-      <div className="w-full max-w-331.25 h-full
-        relative mx-auto px-4
-        flex items-center justify-between"
-      >
-        <Link
-          href="/"
-          aria-label="logo"
-        >
-          <Logo className="h-9 text-foreground" />
+    <header>
+      <div className="wrap row">
+        <Link className="brand" href="/" aria-label="d3h1 정책 홈">
+          <Logo className="h-8" /> Policy
         </Link>
+        <nav aria-label="정책 문서">
+          <Link href="/privacy">개인정보 처리방침</Link>
+          <Link href="/terms">이용약관</Link>
+        </nav>
       </div>
     </header>
   );
