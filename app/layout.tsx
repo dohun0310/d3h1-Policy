@@ -37,7 +37,7 @@ export default function RootLayout({
             text-xs lg:text-sm text-gray-500 dark:text-gray-400"
           >
             <span>© d3h1</span>
-            <span>문의 · 김도훈　<a className="underline underline-offset-4 transition-colors duration-300 hover:text-foreground" href="mailto:d3h1@d3h1.com">d3h1@d3h1.com</a></span>
+            <span>문의 · 담당자　<a className="underline underline-offset-4 transition-colors duration-300 hover:text-foreground" href="mailto:d3h1@d3h1.com">d3h1@d3h1.com</a></span>
           </div>
         </footer>
       </body>
