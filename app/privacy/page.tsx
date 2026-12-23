@@ -7,7 +7,7 @@ const sections = {
   timetable: "시간표 저장과 생성",
   comments: "블로그 댓글과 외부 연결",
   retention: "보유·파기 및 확인 사항",
-  rights: "권리 행사와 이전 안내",
+  rights: "권리 행사",
 };
 
 export const metadata = { title: `${title} · 초안`, alternates: { canonical: "/privacy" } };

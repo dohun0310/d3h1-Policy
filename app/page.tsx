@@ -19,7 +19,6 @@ export default function Home() {
           <p>서비스 이용 시 지켜야 할 사항과 콘텐츠 사용 기준, 서비스별 유의점을 확인하세요.</p>
         </Link>
       </div>
-      <Link className="archive" href="/privacy/2023">이전 개인정보 처리방침 원문 · 2023. 01. 01.</Link>
     </>
   );
 }
