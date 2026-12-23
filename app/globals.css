@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@dohun0310/components/styles.css";
 @source not "../node_modules/@dohun0310/components/dist/components";
-@source "../node_modules/@dohun0310/components/dist/components/ui/logo.js";
+@source "../node_modules/@dohun0310/components/dist/components/ui/{button,logo}.js";
 
 /* 공용 패키지 기본 레이어가 모든 요소의 outline 색을 바꾸므로, 브라우저 기본 포커스 표시로 되돌린다. */
 @layer base {
@@ -54,12 +54,8 @@ body {
 }
 
 .wrap { width: min(100% - 40px, 1000px); margin-inline: auto; }
-.row, header nav, .brand { display: flex; align-items: center; }
+.row { display: flex; align-items: center; }
 .row { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-header { border-bottom: 1px solid var(--border); }
-header .row { min-height: 68px; }
-.brand { gap: 10px; font-size: 20px; font-weight: 750; }
-header nav { gap: clamp(12px, 3vw, 32px); font-size: 15px; font-weight: 550; }
 main { flex: 1; padding-bottom: 80px; }
 .intro { padding: clamp(36px, 7vw, 88px) 0 clamp(28px, 5vw, 52px); }
 .status, footer { font-size: 14px; color: var(--muted-foreground); }
@@ -79,11 +75,11 @@ article a, footer a { text-decoration: underline; text-underline-offset: 4px; }
 .document nav a { display: block; padding-top: 10px; }
 article h2:first-child { margin-top: 0; }
 article p, article li { margin-bottom: 14px; line-height: 1.85; }
-article a, a:hover, .document nav a:hover, h2:target { color: var(--color-blue-500); }
+article a, footer a:hover, .document nav a:hover, h2:target { color: var(--color-blue-500); }
 footer { padding: 24px 0; border-top: 1px solid var(--border); }
 
 @media (max-width: 760px) {
-  header nav, footer { font-size: 13px; }
+  footer { font-size: 13px; }
   .cards, .document { grid-template-columns: 1fr; gap: 16px; }
   .cards h2 { margin: 20px 0 8px; }
   .document { padding-top: 24px; }

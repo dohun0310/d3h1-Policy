@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="ko" className={pretendard.variable}>
       <body>
         <Header />
-        <main className="wrap">{children}</main>
+        <main className="wrap pt-15 lg:pt-16">{children}</main>
         <footer>
           <div className="wrap row">
             <span>© d3h1</span>
