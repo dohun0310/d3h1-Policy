@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@dohun0310/components/styles.css";
 @source not "../node_modules/@dohun0310/components/dist/components";
-@source "../node_modules/@dohun0310/components/dist/components/ui/logo.js";
+@source "../node_modules/@dohun0310/components/dist/components/ui/{badge,button,card,logo,separator}.js";
 
 /* 공용 패키지 기본 레이어가 모든 요소의 outline 색을 바꾸므로, 브라우저 기본 포커스 표시로 되돌린다. */
 @layer base {
@@ -10,64 +10,39 @@
   }
 }
 
-:root {
-  color-scheme: light dark;
-  --paper: light-dark(#fff, #151618);
-  --ink: light-dark(#191b21, #f5f5f6);
-  --secondary: light-dark(#555e6c, #b4bbc7);
-  --line: light-dark(#dfe3e9, #353940);
-  --accent: light-dark(#254fac, #9abcff);
-  --tint: light-dark(#eff4ff, #232f47);
+/* 블로그와 같은 글자 크기와 화면 폭 기준을 쓴다. */
+@theme inline {
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: calc(1 / 0.625);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.625rem;
+  --text-3xl--line-height: calc(2 / 1.625);
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --breakpoint-sm: 39.625rem;
+  --breakpoint-md: 42.125rem;
+  --breakpoint-lg: 60.25rem;
 }
 
+/* --font-pretendard는 layout.tsx의 next/font가 html에 정하고, 공용 패키지의 --font-sans가 이 변수를 먼저 쓴다. */
 body {
-  font-family: var(--font-pretendard), sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  line-height: 1.7;
-}
-
-.wrap { width: min(100% - 40px, 1000px); margin-inline: auto; }
-.row, header nav, .brand { display: flex; align-items: center; }
-.row { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-header { border-bottom: 1px solid var(--line); }
-header .row { min-height: 68px; }
-.brand { gap: 10px; font-size: 20px; font-weight: 750; }
-header nav { gap: clamp(12px, 3vw, 32px); font-size: 15px; font-weight: 550; }
-main { flex: 1; padding-bottom: 80px; }
-.intro { padding: clamp(36px, 7vw, 88px) 0 clamp(28px, 5vw, 52px); }
-.status, footer { font-size: 14px; color: var(--secondary); }
-.status strong { background: var(--tint); color: var(--accent); padding: 6px 10px; border-radius: 6px; margin-right: 10px; }
-h1, h2 { font-weight: 720; letter-spacing: -.035em; line-height: 1.35; }
-h1 { font-size: clamp(32px, 4vw, 44px); margin: 20px 0 10px; }
-h2 { font-size: 23px; margin: 42px 0 12px; scroll-margin-top: 30px; }
-.intro p, .cards p, .document nav a { color: var(--secondary); }
-.cards, .document { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.cards a { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: 16px; }
-.cards span { display: block; color: var(--accent); font-size: 14px; font-weight: 650; }
-.cards span::after { content: "→"; float: right; font-size: 22px; line-height: 1; }
-.cards a:hover { border-color: var(--accent); }
-article a, footer a { text-decoration: underline; text-underline-offset: 4px; }
-.document { grid-template-columns: 240px 1fr; gap: 48px; border-top: 1px solid var(--line); padding-top: 40px; }
-.document nav { position: sticky; top: 30px; align-self: start; font-size: 15px; }
-.document nav a { display: block; padding-top: 10px; }
-article h2:first-child { margin-top: 0; }
-article p, article li { margin-bottom: 14px; line-height: 1.85; }
-article a, a:hover, .document nav a:hover, h2:target { color: var(--accent); }
-footer { padding: 24px 0; border-top: 1px solid var(--line); }
-
-@media (max-width: 760px) {
-  header nav, footer { font-size: 13px; }
-  .cards, .document { grid-template-columns: 1fr; gap: 16px; }
-  .cards h2 { margin: 20px 0 8px; }
-  .document { padding-top: 24px; }
-  .document nav { position: static; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-  article { padding-top: 12px; }
-  h2 { font-size: 21px; }
-  main { padding-bottom: 48px; }
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
