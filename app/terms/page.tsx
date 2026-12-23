@@ -10,7 +10,7 @@ const sections = {
   changes: "변경과 분쟁 해결",
 };
 
-export const metadata = { title: `${title} · 초안`, alternates: { canonical: "/terms" } };
+export const metadata = { title, alternates: { canonical: "/terms" } };
 
 export default function Page() {
   return (

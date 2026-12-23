@@ -12,7 +12,7 @@ const pretendard = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://policy.d3h1.com"),
-  title: { default: "d3h1 정책 안내 · 초안", template: "%s | d3h1 정책 안내" },
+  title: { default: "d3h1 Policy", template: "%s | d3h1 Policy" },
   robots: { index: false, follow: false },
 }
 
