@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import Logo from "../Logo";
+import { Logo } from "@dohun0310/components/logo";
 
 export default function Header() {
   return (
@@ -17,7 +17,7 @@ export default function Header() {
           href="/"
           aria-label="logo"
         >
-          <Logo size={36} />
+          <Logo className="h-9 text-foreground" />
         </Link>
       </div>
     </header>
