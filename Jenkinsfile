@@ -9,18 +9,18 @@ pipeline {
     }
 
     parameters {
-        string(name: 'DEPLOY_URL', defaultValue: 'privacy.d3h1.com', description: 'Public hostname checked after switching')
+        string(name: 'DEPLOY_URL', defaultValue: 'policy.d3h1.com', description: 'Public hostname checked after switching')
         string(name: 'HOST_PORT', defaultValue: '2007', description: 'Loopback port exposed to the reverse proxy')
         string(name: 'ALT_PORT', defaultValue: '2017', description: 'Alternate loopback port used while switching')
         string(name: 'IMAGE_TAG', defaultValue: '', description: 'Existing local image tag (commit SHA) to redeploy without building; leave empty to build')
     }
 
     environment {
-        IMAGE_NAME = 'd3h1-privacy'
-        CONTAINER_NAME = 'd3h1-privacy'
-        APP_ENV_CREDENTIALS_ID = 'd3h1-privacy-env'
+        IMAGE_NAME = 'd3h1-policy'
+        CONTAINER_NAME = 'd3h1-policy'
+        APP_ENV_CREDENTIALS_ID = 'd3h1-policy-env'
         DEPLOY_BRANCH = 'main'
-        DEPLOY_URL = "${params.DEPLOY_URL ?: 'privacy.d3h1.com'}"
+        DEPLOY_URL = "${params.DEPLOY_URL ?: 'policy.d3h1.com'}"
         HOST_PORT = "${params.HOST_PORT ?: '2007'}"
         ALT_PORT = "${params.ALT_PORT ?: '2017'}"
     }
@@ -133,7 +133,8 @@ pipeline {
             }
             steps {
                 script {
-                    lock(resource: 'd3h1-privacy-production', inversePrecedence: true) {
+                    // 구 작업과 같은 포트를 쓰므로 전환 기간에도 두 잠금을 함께 획득한다.
+                    lock(resource: 'd3h1-policy-production', extra: [[resource: 'd3h1-privacy-production']], inversePrecedence: true) {
                         withCredentials([file(credentialsId: env.APP_ENV_CREDENTIALS_ID, variable: 'APP_ENV_FILE')]) {
                             sh '''
                                 set -eu
