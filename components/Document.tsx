@@ -1,5 +1,5 @@
 import { Separator } from "@dohun0310/components/separator";
-import Draft from "./Draft";
+import Intro from "./Intro";
 
 // content/*.mdx 본문은 제목을 JSX(<h2 id>)로 직접 쓰므로, 블로그 글의 MDX 글자 크기와 간격을 article 하위 요소에 건다.
 const articleStyles = `w-full max-w-217.5
@@ -10,6 +10,7 @@ const articleStyles = `w-full max-w-217.5
   [&_strong]:font-bold
   [&_a]:text-blue-500 [&_a:hover]:underline
   [&_ul]:mt-4 [&_ul]:ml-5 [&_ul]:list-disc
+  [&_li>ul]:mt-1 [&_li>ul]:mb-2
   [&_ol]:mt-4 [&_ol]:ml-5 [&_ol]:list-decimal
   [&_li]:my-1 [&_li]:text-sm lg:[&_li]:text-base`;
 
@@ -20,7 +21,7 @@ export default function Document({ title, sections, children }: {
 }) {
   return (
     <>
-      <Draft title={title} />
+      <Intro title={title} showEffectiveDate />
       <Separator />
       <div className="pt-6 lg:pt-10
         flex flex-col gap-6
@@ -33,14 +34,14 @@ export default function Document({ title, sections, children }: {
           static lg:sticky lg:top-24 lg:self-start"
         >
           <strong className="mb-1 font-bold">목차</strong>
-          {Object.entries(sections).map(([id, label], index) => (
+          {Object.entries(sections).map(([id, label]) => (
             <a
               key={id}
               href={`#${id}`}
               className="py-1 text-gray-500 dark:text-gray-400
                 transition-colors duration-300 hover:text-foreground"
             >
-              {index + 1}. {label}
+              {label}
             </a>
           ))}
         </nav>

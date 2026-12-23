@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card } from "@dohun0310/components/card";
-import Draft from "@/components/Draft";
+import Intro from "@/components/Intro";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -22,7 +22,10 @@ const documents = [
 export default function Home() {
   return (
     <>
-      <Draft title="d3h1 서비스 정책" />
+      <Intro
+        title="d3h1 서비스 정책"
+        description="d3h1이 운영하는 서비스의 개인정보 처리방침과 이용약관을 확인할 수 있습니다."
+      />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:gap-4">
         {documents.map(({ href, label, title, description }) => (
           <Link

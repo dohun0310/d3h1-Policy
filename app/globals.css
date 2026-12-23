@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@dohun0310/components/styles.css";
 @source not "../node_modules/@dohun0310/components/dist/components";
-@source "../node_modules/@dohun0310/components/dist/components/ui/{badge,button,card,logo,separator}.js";
+@source "../node_modules/@dohun0310/components/dist/components/ui/{button,card,logo,separator}.js";
 
 /* 공용 패키지 기본 레이어가 모든 요소의 outline 색을 바꾸므로, 브라우저 기본 포커스 표시로 되돌린다. */
 @layer base {
