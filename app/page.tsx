@@ -96,7 +96,7 @@ export default function Home() {
         <ItemGroup className="-my-3 lg:-my-4">
           {documents.map(({ href, title, description }) => (
             <div key={href} role="listitem">
-              <Item asChild className="-mx-3 lg:-mx-4 px-3 lg:px-4 py-3 lg:py-4 gap-x-6 gap-y-1">
+              <Item asChild className="[a]:hover:bg-purple-50 dark:[a]:hover:bg-purple-900/50 -mx-3 lg:-mx-4 px-3 lg:px-4 py-3 lg:py-4 gap-x-6 gap-y-1">
                 <Link href={href}>
                   <ItemContent className="basis-60">
                     <ItemTitle className="text-lg lg:text-xl font-bold">{title}</ItemTitle>
@@ -124,7 +124,7 @@ export default function Home() {
             {records.map(({ href, name, place, period }) => (
               <TableRow key={name} className="hover:bg-transparent">
                 <TableCell className="py-3 pl-0 align-top whitespace-normal">
-                  <Link href={href} className="font-medium underline underline-offset-4 decoration-border transition-colors duration-300 hover:decoration-foreground">{name}</Link>
+                  <Link href={href} className="font-medium underline underline-offset-4 decoration-purple-300 dark:decoration-purple-600 transition-colors duration-300 hover:text-purple-600 dark:hover:text-purple-300">{name}</Link>
                 </TableCell>
                 <TableCell className="py-3 align-top whitespace-normal">{place}</TableCell>
                 <TableCell className="py-3 pr-0 align-top whitespace-normal">{period}</TableCell>

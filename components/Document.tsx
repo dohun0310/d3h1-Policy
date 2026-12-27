@@ -8,7 +8,7 @@ const articleStyles = `w-full max-w-217.5
   [&_h2:first-child]:mt-0
   [&_p]:mt-4 [&_p]:text-sm lg:[&_p]:text-base
   [&_strong]:font-bold
-  [&_a]:text-blue-500 [&_a:hover]:underline
+  [&_a]:text-purple-600 dark:[&_a]:text-purple-300 [&_a:hover]:underline
   [&_ul]:mt-4 [&_ul]:ml-5 [&_ul]:list-disc
   [&_li>ul]:mt-1 [&_li>ul]:mb-2
   [&_ol]:mt-4 [&_ol]:ml-5 [&_ol]:list-decimal
