@@ -38,7 +38,7 @@ export default function Document({ title, sections, children }: {
             <a
               key={id}
               href={`#${id}`}
-              className="py-1 text-muted-foreground
+              className="py-1 text-gray-500 dark:text-gray-400
                 transition-colors duration-300 hover:text-foreground"
             >
               {label}
