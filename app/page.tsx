@@ -80,7 +80,7 @@ function Section({ id, title, children }: {
         border-t"
     >
       <h2 id={id} className="text-base lg:text-lg font-bold">{title}</h2>
-      <div className="w-full max-w-217.5">{children}</div>
+      <div className="w-full">{children}</div>
     </section>
   );
 }
@@ -90,7 +90,7 @@ export default function Home() {
     <>
       <Intro
         title="d3h1 서비스 정책"
-        description="블로그, 이력서, 신한대학교 시간표 마법사와 이 사이트에 함께 적용됩니다."
+        description="신한대학교 시간표 마법사, 블로그, 이 사이트와 이력서에 함께 적용됩니다."
       />
       <Section id="documents" title="문서">
         <ItemGroup className="-my-3 lg:-my-4">
