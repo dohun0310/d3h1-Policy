@@ -12,9 +12,9 @@ export default function Intro({ title, description, showEffectiveDate = false }:
           시행일 <time dateTime={effectiveDate}>{effectiveDateLabel}</time>
         </p>
       )}
-      <h1 className="text-2xl lg:text-3xl font-bold">{title}</h1>
+      <h1 className="text-[1.75rem]/[1.35] lg:text-[2.25rem]/[1.35] font-bold tracking-[-0.02em]">{title}</h1>
       {description && (
-        <p className="mt-2 text-sm lg:text-base text-muted-foreground">
+        <p className="mt-3 text-sm lg:text-base text-muted-foreground">
           {description}
         </p>
       )}

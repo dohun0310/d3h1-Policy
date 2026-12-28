@@ -80,7 +80,7 @@ function Section({ id, title, children }: {
         border-t"
     >
       <h2 id={id} className="text-base lg:text-lg font-bold">{title}</h2>
-      <div className="w-full max-w-217.5">{children}</div>
+      <div className="w-full">{children}</div>
     </section>
   );
 }
