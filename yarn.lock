@@ -912,6 +912,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@next/mdx@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/mdx@npm:16.5.1"
+  dependencies:
+    source-map: "npm:^0.7.0"
+  peerDependencies:
+    "@mdx-js/loader": ">=0.15.0"
+    "@mdx-js/react": ">=0.15.0"
+  peerDependenciesMeta:
+    "@mdx-js/loader":
+      optional: true
+    "@mdx-js/react":
+      optional: true
+  checksum: 10c0/aa090dd057b8b761daf2571afa68764e2827c1ae3b7db6529c34a2345fb0799961ef1aded38520b4a10798e64ab8fdc4aa1198d4c995330d633e464da3d0ede1
+  languageName: node
+  linkType: hard
+
 "@next/safe-image-optimization-darwin-arm64@npm:0.0.5":
   version: 0.0.5
   resolution: "@next/safe-image-optimization-darwin-arm64@npm:0.0.5"
@@ -2771,6 +2788,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/mdx@npm:^2.0.14":
+  version: 2.0.14
+  resolution: "@types/mdx@npm:2.0.14"
+  checksum: 10c0/f1e3873c1e36e2685fb99222bf81a23c55a8e2edf49d0c45cabf2c875b0ae814cd6050cce5770ff1c6881ac747d2ad33731e1de32139b04cf181d8d7e1943ff4
+  languageName: node
+  linkType: hard
+
 "@types/ms@npm:*":
   version: 2.1.0
   resolution: "@types/ms@npm:2.1.0"
@@ -3591,7 +3615,9 @@ __metadata:
     "@dohun0310/components": "npm:^0.3.0"
     "@mdx-js/loader": "npm:^3.1.1"
     "@mdx-js/react": "npm:^3.1.1"
+    "@next/mdx": "npm:16.5.1"
     "@tailwindcss/postcss": "npm:^4.3.5"
+    "@types/mdx": "npm:^2.0.14"
     "@types/node": "npm:^26"
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
