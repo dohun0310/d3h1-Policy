@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Separator } from "@dohun0310/components/separator";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "./globals.css";
 
@@ -25,21 +25,12 @@ export default function RootLayout({
     <html lang="ko" className={pretendard.variable}>
       <body className="min-h-svh flex flex-col break-keep wrap-anywhere">
         <Header />
-        <main className="w-full max-w-331.25 flex-1
-          mx-auto px-4 pt-15 pb-12 lg:pt-16 lg:pb-20"
+        <main className="w-full max-w-256 flex-1
+          mx-auto px-5 pt-24 pb-20 lg:pt-32 lg:pb-28"
         >
           {children}
         </main>
-        <footer>
-          <Separator />
-          <div className="w-full max-w-331.25 mx-auto px-4 py-6
-            flex flex-wrap items-center justify-between gap-2
-            text-xs lg:text-sm text-gray-500 dark:text-gray-400"
-          >
-            <span>© d3h1</span>
-            <span>문의 · 담당자　<a className="underline underline-offset-4 transition-colors duration-300 hover:text-foreground" href="mailto:d3h1@d3h1.com">d3h1@d3h1.com</a></span>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   )
