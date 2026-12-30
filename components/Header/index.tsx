@@ -7,8 +7,8 @@ export default function Header() {
       fixed z-20 bg-background
       border-b border-gray-100 dark:border-gray-800"
     >
-      <div className="w-full max-w-331.25 h-full
-        relative mx-auto px-4
+      <div className="w-full max-w-256 h-full
+        relative mx-auto px-5
         flex items-center"
       >
         <Link
@@ -16,7 +16,7 @@ export default function Header() {
           aria-label="d3h1 정책 홈"
           className="shrink-0"
         >
-          <Logo className="h-9" />
+          <Logo className="h-8" />
         </Link>
       </div>
     </header>

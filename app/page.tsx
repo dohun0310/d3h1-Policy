@@ -1,12 +1,5 @@
 import Link from "next/link";
 import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemTitle,
-} from "@dohun0310/components/item";
-import {
   Table,
   TableBody,
   TableCell,
@@ -14,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@dohun0310/components/table";
+import HomeBanner from "@/components/HomeBanner";
 import Intro from "@/components/Intro";
 import { effectiveDate, effectiveDateLabel } from "@/lib/data/policy";
 
@@ -66,52 +60,41 @@ const records = [
   },
 ];
 
-function Section({ id, title, children }: {
-  id: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      aria-labelledby={id}
-      className="py-8 lg:py-10
-        flex flex-col gap-4
-        lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12
-        border-t"
-    >
-      <h2 id={id} className="text-base lg:text-lg font-bold">{title}</h2>
-      <div className="w-full">{children}</div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
+      <HomeBanner />
       <Intro
         title="d3h1 서비스 정책"
         description="신한대학교 시간표 마법사, 블로그, 이력서와 이 사이트에 함께 적용됩니다."
       />
-      <Section id="documents" title="문서">
-        <ItemGroup className="-my-3 lg:-my-4">
-          {documents.map(({ href, title, description }) => (
-            <div key={href} role="listitem">
-              <Item asChild className="[a]:hover:bg-purple-50 dark:[a]:hover:bg-purple-900/50 -mx-3 lg:-mx-4 px-3 lg:px-4 py-3 lg:py-4 gap-x-6 gap-y-1">
-                <Link href={href}>
-                  <ItemContent className="basis-60">
-                    <ItemTitle className="text-lg lg:text-xl font-bold">{title}</ItemTitle>
-                    <ItemDescription className="lg:text-base">{description}</ItemDescription>
-                  </ItemContent>
-                  <span className="text-xs lg:text-sm text-muted-foreground">
-                    <time dateTime={effectiveDate}>{effectiveDateLabel}</time> 시행
-                  </span>
-                </Link>
-              </Item>
-            </div>
-          ))}
-        </ItemGroup>
-      </Section>
-      <Section id="records" title="정보별 보관 기간">
+      <ul className="border-y border-gray-100 dark:border-gray-800
+        divide-y divide-gray-100 dark:divide-gray-800"
+      >
+        {documents.map(({ href, title, description }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className="group py-5 lg:py-6 flex flex-col gap-1.5
+                sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+            >
+              <span className="flex flex-col gap-1">
+                <span className="text-lg lg:text-xl font-bold transition-colors
+                  group-hover:text-purple-600 dark:group-hover:text-purple-400"
+                >
+                  {title}
+                </span>
+                <span className="text-gray-500 dark:text-gray-400">{description}</span>
+              </span>
+              <span className="shrink-0 text-sm text-gray-500 dark:text-gray-400">
+                <time dateTime={effectiveDate}>{effectiveDateLabel}</time> 시행
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <section aria-labelledby="records" className="mt-14 lg:mt-18">
+        <h2 id="records" className="mb-5 text-xl lg:text-2xl font-bold">정보별 보관 기간</h2>
         <Table className="lg:text-base">
           <TableHeader className="bg-transparent">
             <TableRow className="hover:bg-transparent">
@@ -124,7 +107,7 @@ export default function Home() {
             {records.map(({ href, name, place, period }) => (
               <TableRow key={name} className="hover:bg-transparent">
                 <TableCell className="py-3 pl-0 align-top whitespace-normal">
-                  <Link href={href} className="font-medium underline underline-offset-4 decoration-purple-300 dark:decoration-purple-600 transition-colors duration-300 hover:text-purple-600 dark:hover:text-purple-300">{name}</Link>
+                  <Link href={href} className="font-medium underline underline-offset-4 decoration-purple-300 dark:decoration-purple-700 transition-colors hover:text-purple-600 dark:hover:text-purple-400">{name}</Link>
                 </TableCell>
                 <TableCell className="py-3 align-top whitespace-normal">{place}</TableCell>
                 <TableCell className="py-3 pr-0 align-top whitespace-normal">{period}</TableCell>
@@ -135,7 +118,7 @@ export default function Home() {
         <p className="mt-4 text-sm text-muted-foreground">
           쿠키를 사용하지 않으며, 이용 행태 분석이나 광고를 위한 정보도 수집하지 않습니다.
         </p>
-      </Section>
+      </section>
     </>
   );
 }
