@@ -1,11 +1,10 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
+
 const nextConfig: NextConfig = {
-  turbopack: {
-    rules: {
-      "*.mdx": { loaders: ["@mdx-js/loader"], as: "*.js" },
-    },
-  },
   output: "standalone",
 };
 
-export default nextConfig;
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);
