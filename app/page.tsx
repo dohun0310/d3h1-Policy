@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@dohun0310/components/table";
+import HomeBanner from "@/components/HomeBanner";
 import Intro from "@/components/Intro";
 import { effectiveDate, effectiveDateLabel } from "@/lib/data/policy";
 
@@ -62,6 +63,7 @@ const records = [
 export default function Home() {
   return (
     <>
+      <HomeBanner />
       <Intro
         title="d3h1 서비스 정책"
         description="신한대학교 시간표 마법사, 블로그, 이력서와 이 사이트에 함께 적용됩니다."
